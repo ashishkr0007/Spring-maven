@@ -1,0 +1,57 @@
+package com.jpa.test;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
+
+import com.jpa.test.dao.UserRepository;
+import com.jpa.test.entities.User;
+
+@SpringBootApplication
+public class BootjpaexampleApplication {
+
+	public static void main(String[] args) {
+		
+		ConfigurableApplicationContext context = SpringApplication.run(BootjpaexampleApplication.class, args);
+		
+		UserRepository userRepository =context.getBean(UserRepository.class);
+
+		
+		/*SAVING/CREATE single user
+		 * User user = new User(); user.setName("RajKumar"); user.setCity("Kolkata");
+		 * user.setStatus("I am a programmer");
+		 * 
+		 * User user1=userRepository.save(user);
+		 * 
+		 * System.out.println(user1);
+		 */
+		
+		/*SAVING multiple user at a Time
+		 * User user1 = new User(); user1.setName("AShish"); user1.setCity("Deldi");
+		 * user1.setStatus("Android Developer");
+		 * 
+		 * User user2 = new User(); user2.setName("Shobha"); user2.setCity("Bihar");
+		 * user2.setStatus("Wweb3 Developer"); 
+		 * List<User> users = List.of(user1,user2); Iterable<User> result =
+		 * userRepository.saveAll(users);
+		 * 
+		 * result.forEach(user->{ System.out.println(user); });
+		 */
+		
+		
+		
+		//UPDATE using id
+		/*
+		 * Optional<User> optional = userRepository.findById(253); User user =
+		 * optional.get(); user.setName("Shobha Kant Sahu"); User
+		 * updated=userRepository.save(user); System.out.println(updated);
+		 */
+	
+	
+	
+	}
+	
+	}
